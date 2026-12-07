@@ -7,6 +7,7 @@ import 'package:flutter_wisata_candi_2627_51/screens/profile_screen.dart';
 import 'package:flutter_wisata_candi_2627_51/screens/search_screen.dart';
 import 'package:flutter_wisata_candi_2627_51/screens/sign_in_screen.dart';
 import 'package:flutter_wisata_candi_2627_51/providers/auth_provider.dart';
+import 'package:flutter_wisata_candi_2627_51/screens/sign_up_screen.dart';
 import 'package:provider/provider.dart';
 
 // import 'package:flutter';
@@ -46,7 +47,7 @@ class MyApp extends StatelessWidget {
         useMaterial3: true,
       ),
 
-      home: MainScreen(),
+      home: SignUpScreen(),
     );
   }
 }
