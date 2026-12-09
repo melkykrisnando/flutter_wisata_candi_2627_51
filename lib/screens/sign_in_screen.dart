@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -15,6 +16,40 @@ class _SignInScreenState extends State<SignInScreen> {
   String _errorText = "";
   bool _isSignedIn = false;
   bool _obscurePassword = true;
+
+  void signIn() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final String savedUsername = prefs.getString('username') ?? '';
+    final String savedPassword = prefs.getString('password') ?? '';
+    final String enteredUsername = _usernameController.text.trim();
+    final String enteredPassword = _passwordController.text.trim();
+
+    if (enteredUsername.isEmpty || enteredPassword.isEmpty) {
+      setState(() {
+        _errorText = "Nama Pengguna dan Kata Sandi Harus Diisi.";
+      });
+      return;
+    }
+
+    if (enteredUsername == savedUsername && enteredPassword == savedPassword) {
+      setState(() {
+        _isSignedIn = true;
+        _errorText = "";
+        prefs.setBool('isSignedIn', true); // "prefs": Unknown word.
+        
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          Navigator.of(context).popUntil((route) => route.isFirst);
+        });
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          Navigator.pushReplacementNamed(context, '/');
+        });
+      });
+    } else {
+      setState(() {
+        _errorText = "Nama Pengguna atau Kata Sandi Salah.";
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +117,9 @@ class _SignInScreenState extends State<SignInScreen> {
                             color: Colors.blue,
                             decoration: TextDecoration.underline,
                           ),
-                          recognizer: TapGestureRecognizer()..onTap = () {},
+                          recognizer: TapGestureRecognizer()..onTap = () {
+                            Navigator.pushNamed(context, '/sign_up');
+                          },
                         ),
                       ],
                     ),
